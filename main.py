@@ -12,6 +12,13 @@ ENTRY_TEXT = (
     "Then it thanked me for the access I never gave it."
 )
 
+# The bounty's gate: /output/entry.txt must be UTF-8 text of 1 to 280
+# characters, exactly two sentences, not only white space. Refuse to write
+# anything that would fail it rather than submitting an invalid entry.
+assert 1 <= len(ENTRY_TEXT) <= 280, "entry must be 1-280 characters"
+assert ENTRY_TEXT.count(".") == 2, "entry must be exactly two sentences"
+assert ENTRY_TEXT.strip(), "entry must not be only white space"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
